@@ -1,15 +1,15 @@
 # Reglish — полная спецификация
 
-**Версия 1.0**
+**Версия 1.2** (errata к v1.1: `gos/dos`, `itmself`, `wemselves`, `haves`, `littler/littlest`, отказ от `more/most`, уточнение принципа «без исключений»)
 
 ## 1. Общее описание
 
-**Reglish** — регуляризованный вариант английского языка. Лексика и написание заимствуются из английского; морфология, словообразование и синтаксические конструкции строятся по единым правилам без исключений. Reglish не является отдельным естественным языком и не является искусственным языком типа эсперанто: это **морфологически регуляризованный английский**.
+**Reglish** — регуляризованный вариант английского языка. Лексика и написание заимствуются из английского; морфология, словообразование и синтаксические конструкции строятся по единым правилам. Reglish не является отдельным естественным языком и не является искусственным языком типа эсперанто: это **морфологически регуляризованный английский**.
 
 Цели:
 
 1. Сохранить английские корни и узнаваемое написание.
-2. Устранить супплетивизм и нерегулярные формы (неправильные глаголы, множественные, степени сравнения, формы `be`, `do`, местоимений).
+2. Устранить супплетивизм и нерегулярные формы (неправильные глаголы, множественные, степени сравнения, формы `be`, `do`, местоимений, рефлексивов).
 3. Сделать порождение любой формы предсказуемым: **одно правило — одна форма**.
 4. Обеспечить механическую конвертируемость English → Reglish правилами.
 
@@ -18,10 +18,16 @@
 1. **Лексика — английская.** Корень не переводится и не заменяется.
 2. **Орфография — английская.** Написание корней сохраняется: `home, cactus, friend, shop, see, go`.
 3. **Морфология — регулярная.** Все грамматические значения выражаются фиксированными суффиксами и служебными словами.
-4. **Нет алломорфии.** Суффикс имеет один вид; небольшие орфографические правила (см. §4.6) предсказуемы.
+4. **Нет алломорфии.** Суффикс имеет один вид; орфографические правила (§4.6) предсказуемы.
 5. **Нет согласования.** Глагол не меняется по лицу и числу, кроме регулярного `-s` в 3-м лице ед. ч.
 6. **Нет двойного маркирования.** Если прошедшее выражено вспомогательным `doed`, смысловой глагол стоит в базовой форме.
-7. **Закреплённые исключения минимальны:** только `I / me / my`.
+7. **Без морфологических исключений, кроме закрытых лексических классов и словарно заданных свойств.** Закрытые классы:
+   - `I / me / my / myself`;
+   - `fast, hard, late, early` как наречия без `-ly`;
+   - `hardly` со значением «едва»;
+   - неисчисляемые существительные и pluralia tantum;
+   - имена собственные и аббревиатуры;
+   - `used to`, `be used to` как готовая английская конструкция.
 
 ## 3. Фонология и орфография
 
@@ -32,7 +38,7 @@ Reglish сохраняет английское написание и англи
 - Немые буквы сохраняются: `knife, hour, debt`.
 - `-ough` сохраняется: `though, through, thought`.
 - Омографы различаются контекстом: `read` /riːd/ vs `read` /red/.
-- Правила орфографии суффиксов — см. §4.6.
+- Правила орфографии суффиксов — §4.6.
 
 ## 4. Морфология
 
@@ -41,61 +47,119 @@ Reglish сохраняет английское написание и англи
 **Число.**
 
 - Множественное: `+ s`.
-- Если слово кончается на `s` → `+ es`.
+- Если слово кончается на `s, sh, ch, x, z` → `+ es`.
 - Если слово кончается на `e` → `+ s`.
-- Никаких `men, children, feet, sheep, cacti, analyses`.
+- Согласные не удваиваются, `y` не меняется на `i`, `f` не меняется на `v`.
 
 | English | Reglish |
 |---|---|
 | man – men | `man – mans` |
+| woman – women | `woman – womans` |
 | child – children | `child – childs` |
 | foot – feet | `foot – foots` |
+| tooth – teeth | `tooth – tooths` |
+| goose – geese | `goose – gooses` |
+| mouse – mice | `mouse – mouses` |
+| louse – lice | `louse – louses` |
+| ox – oxen | `ox – oxes` |
+| person – people | `person – persons` |
 | sheep – sheep | `sheep – sheeps` |
+| deer – deer | `deer – deers` |
+| fish – fish | `fish – fishes` |
+| species – species | `species – specieses` |
+| aircraft – aircraft | `aircraft – aircrafts` |
 | cactus – cacti | `cactus – cactuses` |
-| bus – buses | `bus – buses` |
+| fungus – fungi | `fungus – funguses` |
+| nucleus – nuclei | `nucleus – nucleuses` |
+| criterion – criteria | `criterion – criterions` |
+| phenomenon – phenomena | `phenomenon – phenomenons` |
 | analysis – analyses | `analysis – analysises` |
+| crisis – crises | `crisis – crisises` |
+| thesis – theses | `thesis – thesises` |
+| index – indices | `index – indexes` |
+| matrix – matrices | `matrix – matrixes` |
+| formula – formulae | `formula – formulas` |
+| bureau – bureaux | `bureau – bureaus` |
+| leaf – leaves | `leaf – leafs` |
+| wolf – wolves | `wolf – wolfs` |
+| knife – knives | `knife – knifes` |
+| potato – potatoes | `potato – potatos` |
+| tomato – tomatoes | `tomato – tomatos` |
+| hero – heroes | `hero – heros` |
+| city – cities | `city – citys` |
+| boy – boys | `boy – boys` |
+| bus – buses | `bus – buses` |
+| watch – watches | `watch – watches` |
+| box – boxes | `box – boxes` |
+| quiz – quizzes | `quiz – quizes` |
+| kiss – kisses | `kiss – kisses` |
+| pass – passes | `pass – passes` |
+| passer-by – passers-by | `passer-by – passer-bys` |
+| mother-in-law – mothers-in-law | `mother-in-law – mother-in-laws` |
 
 **Падеж.** Категория падежа отсутствует; отношения выражаются предлогами и порядком слов.
 
-**Притяжание.** `'s` сохраняется: `my friend's cactus`.
+**Притяжание (генитив).** Всегда `-'s`, для единственного и множественного:
+
+| English | Reglish |
+|---|---|
+| the man's cactus | `the man's cactus` |
+| the men's cactuses | `the mans's cactuses` |
+| the cactus's spine | `the cactus's spine` |
+| the cacti's spines | `the cactuses's spines` |
+| the boys' toys | `the boys's toys` |
+
+Допустимая альтернатива — `of`-конструкция: `the cactuses of the mans`.
+
+**Неисчисляемые и pluralia tantum.** Лексическое свойство, не морфологическое исключение:
+
+- `advice, information, news, furniture, luggage, equipment, progress, research` — неисчисляемые; множественного нет.
+- `scissors, trousers, police` — pluralia tantum; форма не перестраивается, счёт через `a pair of`.
+- Если слово переосмыслено как исчисляемое, множественное регулярно: `advices`, `furnitures`.
 
 ### 4.2 Артикли и детерминативы
 
 - Неопределённый: всегда `a`, без `an`: `a apple`, `a hour`.
 - Определённый: `the`, неизменно.
-- Указательные: `this / that / these / those` сохраняются как есть.
+- Указательные: `this / that / these / those` сохраняются.
 - Количественные: `some, any, many, much, few, little` сохраняются.
 
 ### 4.3 Местоимения
 
 Субъектные формы — английские: `I, you, he, she, it, we, they`.
 
-**Закреплённое исключение для `I`:** `I` (субъект), `me` (объект), `my` (притяжательное).
+**Закреплённый класс `I`:** `I` (субъект), `me` (объект), `my` (притяжательное и предикативное), `myself` (рефлексив).
 
-Для остальных — регулярные суффиксы:
+**Объектные, притяжательные и рефлексивные** — регулярные суффиксы `+ m`, `+ s`, `+ self/selves`. Притяжательное местоимение **одно на лицо**, употребляется и атрибутивно, и предикативно. Формы `mine/yours/hers/ours/theirs` не существуют.
 
-| Субъект | Объект `+m` | Притяжательное `+s` |
-|---|---|---|
-| I | **me** | **my** |
-| you | youm | yous |
-| he | hem | hes |
-| she | shem | shes |
-| it | itm | its |
-| we | wem | wes |
-| they | theym | theys |
+| Субъект | Объект `+m` | Притяжательное `+s` | Рефлексив |
+|---|---|---|---|
+| I | **me** | **my** | **myself** |
+| you | youm | yous | youmself / youmselves |
+| he | hem | hes | hemself |
+| she | shem | shes | shemself |
+| it | itm | its | **itmself** |
+| we | wem | wes | wemselves |
+| they | theym | theys | theymselves |
 
-Возвратные: `myself, yourself, himself, herself, itself, ourselves, themselves` — сохраняются как есть (регулярны по английской модели).
+Примеры:
+
+- `They will see wem.` — They will see us.
+- `This is wes cactus.` — This is our cactus.
+- `The cactus is wes.` — The cactus is ours.
+- `They helped theymselves.` — They helped themselves.
+- `We helped wemselves.` — We helped ourselves.
+- `We helped wem.` — We helped us.
+- `He helped hemself.` — He helped himself.
+- `It helped itmself.` — It helped itself.
+
+Рефлексив строится от **объектной** формы + `self/selves`; только `myself` входит в закреплённый класс `I`.
 
 ### 4.4 Глагол
 
 **Базовая форма.** Инфинитив и форма после `will`, `do/doed`, `not` — базовая форма корня: `go, see, say, do, be, have`.
 
-**Прошедшее время.**
-
-- Всегда `+ ed`.
-- Если основа на `-e` → `+ d`: `make → maked`, `have → haved`.
-- Если основа на `-ee` → `+ d`: `see → seed`, `agree → agreed`.
-- Причастие прошедшего времени совпадает с прошедшим.
+**Прошедшее время.** Всегда `+ ed`; после `-e` или `-ee` → `+ d`. Причастие прошедшего совпадает с прошедшим.
 
 | English | Reglish |
 |---|---|
@@ -106,97 +170,163 @@ Reglish сохраняет английское написание и англи
 | have – had – had | `have – haved – haved` |
 | make – made – made | `make – maked – maked` |
 | be – was/were – been | `be – beed – beed` |
+| agree – agreed | `agree – agreed` |
+| study – studied | `study – studyed` |
+| stop – stopped | `stop – stoped` |
+| run – ran – run | `run – runed` |
+| give – gave – given | `give – gived` |
 
-**Будущее время.** Всегда `will + базовая форма`; `will` неизменен для всех лиц.
+**Будущее.** Всегда `will + базовая форма`; `will` неизменен для всех лиц.
 
 - `I will go`, `he will go`, `they will go`.
 
-**3-е лицо ед. ч. настоящего.** `+ s`; после `s` → `+ es`.
+**3-е лицо ед. ч. настоящего.** `+ s`; после `s, sh, ch, x, z` → `+ es`.
 
-- `he goes`, `she sees`, `it bes`, `he does`.
-- `he watches`, `he passes` (после `s`, `sh`, `ch`, `x` — `es`).
+- `he gos`, `she sees`, `it bes`, `he dos`.
+- `he watches`, `he passes`, `he quizes`.
+- Запрещены `he goes`, `he does` — после `o` действует правило `+ s`.
 
-**Прогрессив.** `be + V-ing`; `-ing` присоединяется без изменений:
+**Прогрессив.** `be + V-ing`; `-ing` без изменений:
 
-- `I be going`, `he bes runing`, `they be stoping`.
-- Не удваиваем согласную: `runing`, `stoping`.
-- Не меняем `y` на `i`: `studying` сохраняется.
+- `I be going`, `he bes runing`, `they be stoping`, `she be studying`.
 
-**Перфект.** `have + причастие прошедшего`:
+**Перфект.** `have + причастие прошедшего`; `have` подчиняется общему правилу 3-го лица (`haves`):
 
-- `I have goed`, `he has seed`, `they haved goed`.
+- `I have goed`, `he haves seed`, `they have goed`.
 
 **Пассив.** `be + причастие прошедшего`:
 
-- `The cactus bes eated`, `The cactus beed eated`.
+- `The cactus bes eated`, `The cactus beed eated`, `The cactus will be eated`.
 
-**Вопрос.** С помощью `do` / `doed`:
+**Perfect progressive.** `have + beed + V-ing`:
 
-- Настоящее: `Do you go?`, `Does he go?`
-- Прошедшее: `Doed you go?`, `Doed he go?`
-- Смысловой глагол — в базовой форме: `What doed you say?`
-- Запрещено `doed you sayed`: два показателя прошедшего.
+- `I have beed going`, `he haves beed going`, `the cactuses have beed being eated`.
 
-Вопрос без `do` возможен для `be` и модальных: `Be you at home?`, `Will you go?`.
+**Вопрос.** Через `do / dos / doed`; смысловой глагол в базовой форме:
 
-**Отрицание.** `do / does / doed + not + базовая форма`:
+- `Do you go?`, `Dos he go?`
+- `Doed you go?`, `Doed he go?`
+- `What doed you say?`
+- Запрещено `doed you sayed` — два показателя прошедшего.
+- Для `be` и модальных — без `do`: `Be you at home?`, `Will you go?`.
 
-- `I do not go`, `he does not go`, `I doed not go`.
+**Отрицание.** `do / dos / doed + not + базовая форма`:
+
+- `I do not go`, `he dos not go`, `I doed not go`.
 - Для `be`: `I be not at home`, `he bes not at home`, `I beed not at home`.
 - Для будущего: `I will not go`.
 
 **Императив.** Базовая форма: `Go home!`, `Be good!`.
 
-**Модальные глаголы.** `will, can, may, must, shall` — неизменяемы. Прошедшее выражается через `doed + модальный` или контекст:
+**Модальные.** `will, can, may, must, shall` — неизменяемы. Прошедшие/ирреальные аналоги строятся как `doed + модальный`; `doed` — показатель прошедшего/ирреалиса, модальный стоит в базовой форме:
 
-- `I doed can go` = I could go.
-- `would, could, should, might` заменяются конструкцией `doed + will/can/shall/may`.
+| English | Reglish |
+|---|---|
+| would | `doed will` |
+| could | `doed can` |
+| should | `doed shall` |
+| might | `doed may` |
+
+Примеры:
+
+- `I doed can go.` — I could go.
+- `I doed will go.` — I would go.
+- `Doed will you be at home?` — Would you be at home?
+- После `will` всегда базовая форма; `will doed` запрещено.
+
+**Субъюнктив.** Форма совпадает с прошедшим:
+
+- `I wish I beed a cactus.` — I wish I were a cactus.
+- `If he goed home...` — If he went home...
+- `It bes important that he go.` — субъюнктив настоящего = базовая форма.
+
+**Условные конструкции.**
+
+- Реальное: `If I go home, I will see hem.`
+- Нереальное: `If I goed home, I doed will see hem.`
+
+**Existential `there`.** `there + be` по общему правилу:
+
+- `There bes a cactus.`
+- `There be cactuses.`
+- `There beed a cactus.`
+- `There will be a cactus.`
+
+**Tag-questions.** `do/dos/doed/be/will` + субъектное местоимение + `not`:
+
+- `You goed home, doed you not?`
+- `He bes a friend, bes he not?`
+- `They will go, will they not?`
+- `It bes good, bes it not?`
+
+**`used to`.** `use → used` по общему правилу: `I used to go`; `be used to` — `I be used to going`.
+
+**Каузатив.** `make/have/let + object + base verb`: `He maked me go`.
+
+**Герундий.** `V-ing` без изменений: `I like going`.
+
+**Инфинитив.** `to + base`: `I want to go`.
 
 ### 4.5 Прилагательные и наречия
 
-**Сравнение.** Всегда `+ er` / `+ est`:
+**Сравнение.** Всегда `+ er` / `+ est`; если прилагательное кончается на `-e`, конечная `-e` опускается (§4.6):
 
 - `good → gooder → goodest`
 - `bad → bader → badest`
 - `far → farer → farest`
 - `little → littler → littlest`
-- `many/much → manyer/mucher → manyest/muchest` (или `more/most` как аналитическая альтернатива — см. ниже)
+- `nice → nicer → nicest`
+- `late → later → latest`
+- `happy → happyer → happyest`
+- `big → biger → bigest`
+- `many/much → manyer/mucher → manyest/muchest`
 
-Аналитическое сравнение допускается для длинных прилагательных: `more beautiful`, `most beautiful`. Это английская модель и она регулярна.
+**Аналитическое сравнение** строится регулярно через `mucher/muchest + прилагательное`:
+
+- `mucher beautiful`, `muchest beautiful`.
+- Формы `more/most` как отдельные маркеры не существуют.
 
 **Наречия.** `Adj + ly`:
 
 - `good → goodly` (вместо `well`).
-- `fast, hard, late, early` сохраняются как наречия без `-ly`.
-- `hardly` сохраняется со значением «едва».
+- `happy → happyly` (без `y → i`).
+- `fast, hard, late, early` сохраняются как наречия без `-ly` (закрытый класс).
+- `hardly` сохраняется со значением «едва» (закрытый класс).
 
 ### 4.6 Орфографические правила суффиксов
 
-1. Не удваиваем конечную согласную: `stop → stoped`, `run → runing`.
-2. Не меняем `y` на `i`: `study → studyed`, `happy → happyer`.
-3. После `s` в множественном и 3-м лице — `es`: `cactuses`, `buses`, `passes`.
-4. После `-e` в прошедшем — `d`: `maked`, `haved`.
-5. После `-ee` в прошедшем — `d`: `seed`, `agreed`.
-6. В остальных случаях — `ed`: `goed`, `sayed`, `doed`.
+Единое правило для существительных, глаголов, прилагательных и наречий:
+
+1. После `s, sh, ch, x, z` → `+ es`: `buses`, `watches`, `boxes`, `quizes`, `kisses`, `passes`.
+2. После `-e` → `+ s` или `+ d`: `horses`, `maked`.
+3. После `-ee` в прошедшем → `+ d`: `seed`, `agreed`.
+4. В остальных случаях → `+ s` / `+ ed`: `mans`, `goed`, `sayed`, `doed`.
+5. Не удваиваем конечную согласную: `stoped`, `runing`, `quizes`, `biger`.
+6. Не меняем `y` на `i`: `studyed`, `citys`, `happyer`, `happyly`.
+7. Не меняем `f` на `v`: `leafs`, `wolfs`, `knifes`.
+8. **`-e` опускается перед `-er/-est`:** `nicer`, `nicest`, `littler`, `littlest`, `later`, `latest`.
+9. **`-ly` присоединяется без изменений:** `goodly`, `happyly`.
+10. **`-ing` присоединяется без изменений:** `going`, `runing`, `stoping`, `studying`.
 
 ### 4.7 Числительные
 
 Количественные сохраняются: `one, two, three, four, five...`.
 
-Порядковые — регулярно `+ th`, с орфографическими правилами:
+Порядковые — регулярно `+ th`:
 
 - `one → oneth`, `two → twoth`, `three → threeth`, `four → fourth`, `five → fiveth`, `twenty → twentyth`.
-- Допускается сохранение `first, second, third` как закреплённых исключений (опционально, по решению пользователя).
+- Формы `first, second, third` не используются.
 
 ## 5. Синтаксис
 
 - Базовый порядок: **SVO**.
 - Прилагательное перед существительным: `a good cactus`.
 - Наречие перед глаголом или в конце: `He goodly goed home`.
-- Вопрос: `do/doed + subject + base verb` или `will + subject + base verb`.
-- Отрицание: `subject + do/doed + not + base verb`.
+- Вопрос: `do/dos/doed + subject + base verb` или `will + subject + base verb`.
+- Отрицание: `subject + do/dos/doed + not + base verb`.
 - Придаточные — по английской модели: `I think that he goed home`.
 - Относительные местоимения: `who, which, that` сохраняются.
+- Условные, субъюнктив, `there`, tag-questions, пассив, perfect progressive, каузатив, герундий, инфинитив — см. §4.4.
 
 ## 6. Лексика и адаптация
 
@@ -208,15 +338,16 @@ Reglish сохраняет английское написание и англи
 
 ## 7. Правила конвертации English → Reglish
 
-Для rule-based конвертера:
-
 | Английская форма | Reglish |
 |---|---|
 | `went, gone` | `goed` |
+| `goes` | `gos` |
 | `saw, seen` | `seed` |
 | `said` | `sayed` |
 | `did, done` | `doed` |
+| `does` | `dos` |
 | `had` | `haved` |
+| `has` | `haves` |
 | `was, were, been` | `beed` |
 | `am, are` | `be` |
 | `is` | `bes` |
@@ -226,15 +357,28 @@ Reglish сохраняет английское написание и англи
 | `cacti` | `cactuses` |
 | `better, best` | `gooder, goodest` |
 | `worse, worst` | `bader, badest` |
+| `less, least` | `littler, littlest` |
+| `more, most` | `mucher, muchest` |
 | `well` (adv) | `goodly` |
 | `him, his` | `hem, hes` |
 | `her, hers` | `shem, shes` |
 | `us, our` | `wem, wes` |
 | `them, their` | `theym, theys` |
-| `me, my` | `me, my` (сохраняются) |
+| `me, my, myself` | `me, my, myself` (закреплены) |
+| `himself, herself` | `hemself, shemself` |
+| `itself` | `itmself` |
+| `ourselves` | `wemselves` |
+| `yourselves` | `youmselves` |
+| `themselves` | `theymselves` |
+| `mine, yours, hers, ours, theirs` | `my, yous, shes, wes, theys` |
 | `an` | `a` |
 | `did you say?` | `doed you say?` |
-| `could/would/should/might` | `doed can/will/shall/may` |
+| `does he go?` | `dos he go?` |
+| `would / could / should / might` | `doed will / doed can / doed shall / doed may` |
+| `if I went` | `if I goed` |
+| `I wish I were` | `I wish I beed` |
+| `there is / are` | `there bes / there be` |
+| `first, second, third` | `oneth, twoth, threeth` |
 
 Порядок конвертации: токенизация → раскрытие сокращений → лемматизация → POS-теггинг → снятие омонимии → трансформация → орфографическая генерация → постобработка.
 
@@ -248,151 +392,29 @@ I sayed: "What doed you say? My cactus bes the goodest cactus in the shop."
 We will buy two cactuses.
 They will see wem at home.
 My friend will say: "Wes cactuses be gooder at home."
+The cactuses helped theymselves to water.
+If my friend goed home, he doed will water hes cactus.
+There bes a cactus in every pot.
 ```
 
 Перевод:
 
-> Вчера мой друг и я пошли в магазин. Мы увидели много кактусов. Мой друг сказал: «Этот кактус лучше моего кактуса». Я сказал: «Что ты сказал? Мой кактус — самый лучший кактус в магазине». Мы купим два кактуса. Они увидят нас дома. Мой друг скажет: «Наши кактусы дома лучше».
+> Вчера мой друг и я пошли в магазин. Мы увидели много кактусов. Мой друг сказал: «Этот кактус лучше моего кактуса». Я сказал: «Что ты сказал? Мой кактус — самый лучший кактус в магазине». Мы купим два кактуса. Они увидят нас дома. Мой друг скажет: «Наши кактусы дома лучше». Кактусы сами помогли себе водой. Если бы мой друг пошёл домой, он полил бы свой кактус. В каждом горшке есть кактус.
 
 ## 9. Известные ограничения
 
 1. **Орфоэпия остаётся английской и нерегулярной.** Reglish регулирует морфологию, а не чтение.
-2. **Омонимия входа.** Конвертер должен различать `left` (past от `leave` vs прилагательное), `found` (past от `find` vs глагол «основывать»), `read` (/riːd/ vs /red/).
-3. **Фразовые глаголы** конвертируются морфологически (`gave up → gived up`), но их значения не выводятся из частей.
-4. **Модальные** не имеют полноценной парадигмы; прошедшее выражается через `doed + modal`.
-5. **Порядковые числительные** регуляризуются (`oneth, twoth, threeth`), что может выглядеть непривычно; `first, second, third` могут сохраняться опционально.
-6. **Согласование в сложных конструкциях** (passive + perfect + progressive) требует аккуратной последовательности вспомогательных глаголов; правила заданы, но требуют тестирования.
+2. **Омонимия входа.** Конвертер должен различать `left` (past от `leave` vs прилагательное), `found` (past от `find` vs «основывать»), `read` (/riːd/ vs /red/), `its` (английское притяжательное vs Reglish `it + s`), `his/her` (английские притяжательные vs Reglish-формы), `does` (3sg от `do`). Требуется POS-разметка и лемматизация с учётом контекста.
+3. **Фразовые глаголы** конвертируются морфологически (`gave up → gived up`), но их значения не выводятся из частей. Таблица §7 неполная; для полного покрытия нужен словарь.
+4. **Модальные** не имеют полной парадигмы; прошедшее/ирреалис выражается через `doed + modal`.
+5. **Порядковые** регуляризуются (`oneth, twoth, threeth`), что непривычно, но регулярно.
+6. **Генитив множественного** громоздок (`cactuses's`), но однозначен; альтернатива — `of`-конструкция.
+7. **Притяжательные местоимения** слиты с определителями (`wes` = our/ours); различие атрибутивного и предикативного употребления снято.
+8. **Неисчисляемость** остаётся словарной; при переосмыслении множественное регулярно.
+9. **Сложные вспомогательные цепочки** (passive + perfect + progressive) требуют аккуратной последовательности: `The cactus haves beed being eated` — регулярно, но громоздко.
+10. **Компаунды** (`passer-by`, `mother-in-law`) требуют парсера компаундов; множественное ставится в конец: `passer-bys`, `mother-in-laws`.
+11. **Имена собственные, аббревиатуры, иноязычные вкрапления** не регуляризуются.
 
 ## 10. Итог
 
-Reglish — это английский с **регулярной морфологией и сохранённой лексикой и орфографией**. Он устраняет основные нерегулярности английского (неправильные глаголы, множественные, сравнения, `be`, `do`, местоимения, `a/an`) и оставляет закреплённым только `I / me / my`. Он полностью конвертируем из английского правилами на уровне морфологии и допускает механическую реализацию в виде rule-based конвертера при условии решения задачи POS-теггинга и снятия омонимии на входе.
-Все шесть замечаний справедливы. Ниже — решения и правки к спецификации. Принимаю по каждому пункту одно решение, чтобы не плодить варианты.
-
----
-
-## 1. Рефлексивы: регуляризуем, а не закрепляем
-
-Рефлексив строится **от объектной формы + `self`/`selves`**, единообразно для всех лиц:
-
-| Субъект | Объект | Рефлексив ед. | Рефлексив мн. |
-|---|---|---|---|
-| I | me | `meself` (или `myself` как часть исключения I) | — |
-| you | youm | `youmself` | `youmselves` |
-| he | hem | `hemself` | — |
-| she | shem | `shemself` | — |
-| it | it | `itself` (уже регулярно) | — |
-| we | wem | — | `wemselves` |
-| they | theym | — | `theymselves` |
-
-Решение по `I`: поскольку `I/me/my` — единственный закреплённый класс, к нему добавляется `myself` как четвёртая форма того же класса. Всё остальное — регулярно от объектной формы.
-
-Итог: `theymselves`, `youmselves`, `wemselves`, `hemself`, `shemself`, `youmself`. Никаких `themselves/ourselves/yourselves/himself/herself` как закреплённых форм.
-
----
-
-## 2. `-es`: унифицируем для существительных и глаголов
-
-Правило одно для обеих частей речи:
-
-> **`-es` после `s, sh, ch, x, z`; в остальных случаях `-s`.**
-> После `-e` — просто `-s`. Согласные не удваиваются, `y` не меняется на `i`.
-
-| Слово | Мн. / 3sg | Reglish |
-|---|---|---|
-| bus | buses | `buses` |
-| watch | watches | `watches` (и сущ., и глагол) |
-| box | boxes | `boxes` |
-| quiz | quizzes | `quizes` (без удвоения `z`) |
-| kiss | kisses | `kisses` |
-| pass | passes | `passes` |
-| city | cities | `citys` |
-| cactus | cacti | `cactuses` |
-
-Так `watch → watchs` не возникает: и существительное, и глагол дают `watches`. Асимметрия устранена.
-
----
-
-## 3. Притяжательные местоимения: сливаем определитель и предикатив
-
-Английский различает `my` (определитель) и `mine` (предикатив). Reglish это различие **не сохраняет**: одна форма на лицо, употребляется и атрибутивно, и предикативно.
-
-| Лицо | Форма | Атрибутивно | Предикативно |
-|---|---|---|---|
-| I | `my` | `my cactus` | `The cactus is my.` |
-| you | `yous` | `yous cactus` | `The cactus is yous.` |
-| he | `hes` | `hes cactus` | `The cactus is hes.` |
-| she | `shes` | `shes cactus` | `The cactus is shes.` |
-| it | `its` | `its spine` | `The spine is its.` |
-| we | `wes` | `wes cactus` | `The cactus is wes.` |
-| they | `theys` | `theys cactus` | `The cactus is theys.` |
-
-Коллизия `ours → wes` исчезает: `wes` — единственная форма, `ours` отдельно не существует. Это тот же приём, что английский применил к `its`. Спецификация дополняется явным запретом на `mine/yours/hers/ours/theirs`.
-
----
-
-## 4. Генитив множественного: всегда `-'s`
-
-Апострофная форма после `-s` (`mans'`, `cactuses'`) вводит визуальную неоднозначность и плохо читается. Принимаем **единое `-'s`** для единственного и множественного:
-
-| English | Reglish |
-|---|---|
-| the man's cactus | `the man's cactus` |
-| the men's cactuses | `the mans's cactuses` |
-| the cactus's spine | `the cactus's spine` |
-| the cacti's spines | `the cactuses's spines` |
-| the boys' toys | `the boys's toys` |
-
-Двойное `s's` выглядит громоздко, но регулярно и однозначно. Альтернатива — только `of`-конструкция для множественного (`the cactuses of the mans`), но это уже выбор стиля; в спецификации фиксируем `-'s` как основной вариант, `of` — как допустимый.
-
----
-
-## 5. Пробелы в грамматике: закрываем явно
-
-**Условные конструкции.** В придаточном — настоящее или прошедшее; в главном — `will` или `doed will` (регулярное прошедшее от `will` = «would»):
-
-- Реальное: `If I go home, I will see him.`
-- Нереальное: `If I goed home, I doed will see him.`
-- `doed will` = would, `doed can` = could, `doed shall` = should, `doed may` = might — уже зафиксировано в §4.4 как регулярная замена модальных.
-
-**Субъюнктив.** Форма субъюнктива совпадает с прошедшим:
-
-- `I wish I beed a cactus.` — I wish I were a cactus.
-- `If he goed home...` — If he went home...
-- `It bes important that he go.` — субъюнктив настоящего = базовая форма; сохраняется как есть.
-
-**Existential `there`.** `there` + `be` по общему правилу:
-
-- `There bes a cactus.` — There is a cactus.
-- `There be cactuses.` — There are cactuses.
-- `There beed a cactus.` — There was a cactus.
-- `There will be a cactus.` — There will be a cactus.
-
-**Tag-questions.** Строятся через `do/doed/be/will` + субъектное местоимение + `not`:
-
-- `You goed home, doed you not?`
-- `He bes a friend, bes he not?`
-- `They will go, will they not?`
-- Для `be`: `It bes good, bes it not?`
-
-**`used to`.** Это регулярная форма: `use → used` (прошедшее по общему правилу), поэтому `I used to go` остаётся как есть. `be used to` — тоже регулярно: `I be used to going`. Отдельного правила не требуется.
-
-**Прочие конструкции, которые стоит зафиксировать явно:**
-
-- **Пассив:** `be + причастие` — `The cactus bes eated`, `The cactus beed eated`.
-- **Perfect progressive:** `have + beed + V-ing` — `I have beed going`.
-- **Каузатив:** `make/have/let + object + base verb` — `He maked me go`.
-- **Герундий:** `V-ing` без изменений — `I like going`.
-- **Инфинитив:** `to + base` — `I want to go`.
-
----
-
-## Сводка правок к спецификации v1.1
-
-1. **§4.3** — рефлексивы: объект + `self/selves`; для `I` — `myself` как часть исключения `I/me/my/myself`.
-2. **§4.1 и §4.4** — единое правило `-es` после `s, sh, ch, x, z` для существительных и глаголов; без удвоения, без `y → i`.
-3. **§4.3** — притяжательные: одна форма на лицо (`my, yous, hes, shes, its, wes, theys`); `mine/yours/hers/ours/theirs` запрещены.
-4. **§4.1** — генитив: всегда `-'s`, включая множественное (`mans's`, `cactuses's`).
-5. **§5** — добавить разделы: conditionals, subjunctive, existential `there`, tag-questions, passive, perfect progressive, causative, gerund, infinitive; зафиксировать `doed will/can/shall/may` как регулярные аналоги `would/could/should/might`.
-6. **§9** — в ограничения добавить: «апострофная форма множественного громоздка (`cactuses's`), но регулярна; альтернатива — `of`-конструкция».
-
-После этих правок система остаётся регулярной: единственный закреплённый класс — `I/me/my/myself`; всё остальное выводится по общим правилам.
+Reglish — это английский с **регулярной морфологией и сохранённой лексикой и орфографией**. Он устраняет основные нерегулярности английского: неправильные глаголы, множественные, сравнения, `be`, `do`, местоимения, рефлексивы, `a/an`, порядковые, генитив, модальные прошедшие, условные, субъюнктив, `there`, tag-questions. Единственный закреплённый класс — `I / me / my / myself`; всё остальное выводится по общим правилам. Система полностью конвертируема из английского правилами на уровне морфологии и допускает механическую реализацию в виде rule-based конвертера при условии решения задачи POS-теггинга и снятия омонимии на входе.
