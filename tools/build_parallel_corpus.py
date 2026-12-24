@@ -53,7 +53,9 @@ def normalize_text(s: str) -> str:
 def good_sentence(s: str, min_chars: int, max_chars: int, min_words: int) -> bool:
     if len(s) < min_chars or len(s) > max_chars:
         return False
-    if any(ch in s for ch in ("|", "#", "<", ">", "{", "}", "_", "*", "`")):
+    if any(ch in s for ch in ("|", "#", "<", ">", "{", "}", "_", "*", "`", "[", "]", "\\", "\t", "@")):
+        return False
+    if "http" in s.lower() or "www." in s.lower():
         return False
     words = WORD_RE.findall(s)
     if len(words) < min_words:
