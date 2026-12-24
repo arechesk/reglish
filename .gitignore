@@ -28,6 +28,7 @@ MANIFEST
 
 # Virtual environments
 .venv/
+.venv-nmt/
 venv/
 ENV/
 env/
@@ -57,3 +58,7 @@ htmlcov/
 
 # Local tools
 .qwen/
+
+# NMT artifacts
+models/*/checkpoint-*/
+reports/

@@ -418,3 +418,30 @@ There bes a cactus in every pot.
 ## 10. Итог
 
 Reglish — это английский с **регулярной морфологией и сохранённой лексикой и орфографией**. Он устраняет основные нерегулярности английского: неправильные глаголы, множественные, сравнения, `be`, `do`, местоимения, рефлексивы, `a/an`, порядковые, генитив, модальные прошедшие, условные, субъюнктив, `there`, tag-questions. Единственный закреплённый класс — `I / me / my / myself`; всё остальное выводится по общим правилам. Система полностью конвертируема из английского правилами на уровне морфологии и допускает механическую реализацию в виде rule-based конвертера при условии решения задачи POS-теггинга и снятия омонимии на входе.
+
+## 11. NMT-контур (EN→Reglish)
+
+Экспериментальный контур дообучения seq2seq на teacher-корпусе по образцу `rusit`, но с базовой моделью **Helsinki-NLP/opus-mt-en-fr** (MarianMT).
+
+- Источник английских предложений: локальные текстовые файлы (`--texts`) и/или английская часть `Helsinki-NLP/opus-100` (`en-fr`) через `--hf-en-fr`.
+- Учитель: rule-based `reglish.translate()` (`teacher: rule-based-v1.2`).
+- Готовый датасет `data/nmt`: **12 000 train + 1 500 val + 1 500 test** (15 000 пар, `seed=42`), плюс быстрый поднабор `data/nmt_dummy`: **800 / 100 / 100**.
+
+Размер выбран из расчёта по задаче, а не по объёму корпуса: отображение детерминированное и почти монотонное, базовая модель уже знает английский, а Rule-based-учитель имеет ~284 записи закрытых классов (`rules.py`) и ~7 продуктивных суффиксных правил (`morph.py`). Этого достаточно, чтобы каждый частый класс встречался в обучении сотни раз, при этом генерация 15 000 пар на 4 процессах занимает несколько минут. Для оценки 1 500 предложений дают доверительный интервал точного совпадения около ±1.5%.
+
+```bash
+pip install -e ".[nmt]"
+
+# пересборка корпуса (локальные английские тексты или en-часть opus-100)
+python tools/build_parallel_corpus.py --texts /path/to/english/texts --out data/nmt
+python tools/build_parallel_corpus.py --hf-en-fr --hf-limit 25000 --out data/nmt
+
+# обучение на GPU
+python tools/train_nmt.py --data data/nmt --output models/reglish-en-marian --fp16
+
+# инференс и оценка
+python tools/infer_nmt.py --model models/reglish-en-marian --text "She is better than me."
+python tools/eval_nmt.py --model models/reglish-en-marian --data data/nmt/test.jsonl
+```
+
+`eval_nmt.py` считает `exact_match` (совпадение с teacher), `teacher_exact_match` (совпадение с `reglish.translate(en)`), `chrf` и `bleu`. Обучение в репозитории не запускалось: веса модели и чекпоинты не хранятся (`.gitignore`).

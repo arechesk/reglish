@@ -1,0 +1,30 @@
+{
+  "source_texts": [
+    "/Users/akulikov/dev"
+  ],
+  "hf_en_fr": false,
+  "candidates": 30000,
+  "unchanged": 12356,
+  "total": 15000,
+  "train": 12000,
+  "val": 1500,
+  "test": 1500,
+  "dummy": {
+    "train": 800,
+    "val": 100,
+    "test": 100
+  },
+  "seed": 42,
+  "workers": 4,
+  "teacher": "rule-based-v1.2",
+  "files": {
+    "train": "data/nmt/train.jsonl",
+    "val": "data/nmt/val.jsonl",
+    "test": "data/nmt/test.jsonl"
+  },
+  "dummy_files": {
+    "train": "data/nmt_dummy/train.jsonl",
+    "val": "data/nmt_dummy/val.jsonl",
+    "test": "data/nmt_dummy/test.jsonl"
+  }
+}
